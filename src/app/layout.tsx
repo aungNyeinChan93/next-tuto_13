@@ -1,6 +1,9 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
+import ReactQueryProvider from "@/lib/react-query/react-query-provider";
+import Navbar from "@/components/share/Navbar";
+import NavbarComponent from "@/components/share/NavbarComponent";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -27,7 +30,13 @@ export default function RootLayout({
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
       >
-        {children}
+        <ReactQueryProvider>
+          <main className="w-full max-w-6xl mx-auto bg-green-50 text-slate-600 p-2">
+            {/* <Navbar /> */}
+            <NavbarComponent />
+            {children}
+          </main>
+        </ReactQueryProvider>
       </body>
     </html>
   );
